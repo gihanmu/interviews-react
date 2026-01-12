@@ -1,36 +1,156 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Senior Frontend Developer Coding Challenge
+
+## Product Inventory Dashboard
+
+**Duration: 40 minutes**
+
+Welcome! This coding challenge is designed to assess your skills in Next.js, React, TypeScript, and CSS.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Challenge Overview
 
-## Learn More
+You will be building a **Product Inventory Dashboard** that allows users to:
+- View a list of products
+- Search products by name
+- Filter products by category
+- Add new products
 
-To learn more about Next.js, take a look at the following resources:
+The project structure and boilerplate code have been provided. Your task is to **complete the implementation** by filling in the `TODO` sections marked with `--- START YOUR CODE HERE ---` and `--- END YOUR CODE HERE ---`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Requirements
 
-## Deploy on Vercel
+### 1. TypeScript (5 minutes)
+**File:** `src/types/product.ts`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [ ] Define the `NewProduct` type using TypeScript utility types
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 2. API Route (5 minutes)
+**File:** `src/app/api/products/route.ts`
+
+- [ ] Implement the GET handler filtering logic (by category, search term, stock status)
+- [ ] Implement the POST handler to create new products
+
+### 3. Components (20 minutes)
+
+#### ProductCard (`src/components/ProductCard/`)
+- [ ] Display product information (name, description, price, category)
+- [ ] Show stock status with appropriate styling
+- [ ] Format price with currency symbol
+- [ ] Style differently for out-of-stock items
+
+#### ProductGrid (`src/components/ProductGrid/`)
+- [ ] Render products in a responsive grid
+- [ ] Handle empty state when no products match filters
+
+#### SearchBar (`src/components/SearchBar/`)
+- [ ] Implement debounced search (300ms delay)
+- [ ] Add clear button functionality
+
+#### CategoryFilter (`src/components/CategoryFilter/`)
+- [ ] Render "All" button and category buttons
+- [ ] Highlight selected category
+
+#### AddProductForm (`src/components/AddProductForm/`)
+- [ ] Add form fields for all product properties
+- [ ] Implement client-side validation
+- [ ] Handle form submission
+
+### 4. Main Page Integration (5 minutes)
+**File:** `src/app/page.tsx`
+
+- [ ] Fetch products from API on mount and when filters change
+- [ ] Implement search and category filter handlers
+- [ ] Implement add product functionality
+
+### 5. CSS Styling (5 minutes)
+- [ ] Complete the responsive grid layout
+- [ ] Style product cards with hover effects
+- [ ] Ensure mobile responsiveness
+
+---
+
+## Evaluation Criteria
+
+We will evaluate your submission based on:
+
+1. **TypeScript Usage**
+   - Proper type definitions
+   - Type safety (no `any` types)
+   - Use of utility types where appropriate
+
+2. **React Best Practices**
+   - Proper use of hooks (useState, useEffect, useCallback)
+   - Component composition
+   - State management patterns
+   - Performance considerations (debouncing, memoization)
+
+3. **CSS Skills**
+   - Clean, maintainable CSS
+   - Responsive design
+   - Proper use of CSS Grid/Flexbox
+   - Consistent styling
+
+4. **Code Quality**
+   - Readable, well-organized code
+   - Error handling
+   - Edge cases consideration
+
+---
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── api/products/
+│   │   └── route.ts          # API route for products
+│   ├── globals.css           # Global styles
+│   ├── layout.tsx            # Root layout
+│   ├── page.tsx              # Main dashboard page
+│   └── page.module.css       # Page styles
+├── components/
+│   ├── AddProductForm/
+│   ├── CategoryFilter/
+│   ├── ProductCard/
+│   ├── ProductGrid/
+│   └── SearchBar/
+├── data/
+│   └── products.ts           # Mock product data
+└── types/
+    └── product.ts            # TypeScript types
+```
+
+---
+
+## Tips
+
+- Focus on functionality first, then polish the styling
+- Use the browser dev tools to debug API calls
+- Test your implementation with different filter combinations
+- Don't forget to handle loading and error states
+- The mock data in `src/data/products.ts` is your reference for the data structure
+
+---
+
+## Bonus (if time permits)
+
+- Add keyboard accessibility
+- Implement optimistic updates when adding products
+- Add animations/transitions
+- Implement product deletion
+
+---
+
+Good luck! If you have any questions, please ask the interviewer.
