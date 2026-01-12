@@ -5,23 +5,8 @@ export const GET_SUPERHEROS = 'GET_SUPERHEROS';
 export const ADD_SUPERHERO = 'ADD_SUPERHERO';
 export const DELETE_SUPERHERO = 'DELETE_SUPERHERO';
 
-// Action Creators
-export const getSuperheros = () => ({
-  type: GET_SUPERHEROS as typeof GET_SUPERHEROS,
-});
-
-export const addSuperhero = (superhero: Omit<Superhero, 'id' | 'avatar'>) => ({
-  type: ADD_SUPERHERO as typeof ADD_SUPERHERO,
-  payload: superhero,
-});
-
-export const deleteSuperhero = (id: string) => ({
-  type: DELETE_SUPERHERO as typeof DELETE_SUPERHERO,
-  payload: id,
-});
-
-// Initial Data
-const initialSuperheros: Superhero[] = [
+// Hardcoded Data - Use this in your reducer
+export const superheroData: Superhero[] = [
   {
     id: '1',
     name: 'Superman',
@@ -94,16 +79,47 @@ const initialSuperheros: Superhero[] = [
   },
 ];
 
-// State Type
+// ===========================================
+// TODO: Implement Action Creators
+// ===========================================
+
+/**
+ * TODO: Create action creator for getting superheros
+ * Should return an action with type GET_SUPERHEROS
+ */
+export const getSuperheros = () => {
+  // Implement this
+};
+
+/**
+ * TODO: Create action creator for adding a superhero
+ * Should return an action with type ADD_SUPERHERO and payload
+ */
+export const addSuperhero = (superhero: Omit<Superhero, 'id' | 'avatar'>) => {
+  // Implement this
+};
+
+/**
+ * TODO: Create action creator for deleting a superhero
+ * Should return an action with type DELETE_SUPERHERO and payload (id)
+ */
+export const deleteSuperhero = (id: string) => {
+  // Implement this
+};
+
+// ===========================================
+// State
+// ===========================================
+
 export interface SuperheroState {
   superheros: Superhero[];
 }
 
 const initialState: SuperheroState = {
-  superheros: initialSuperheros,
+  superheros: [],
 };
 
-// Action Types
+// Action Interfaces
 interface GetSuperherosAction {
   type: typeof GET_SUPERHEROS;
 }
@@ -120,32 +136,32 @@ interface DeleteSuperheroAction {
 
 type SuperheroAction = GetSuperherosAction | AddSuperheroAction | DeleteSuperheroAction;
 
-// Reducer
+// ===========================================
+// TODO: Implement Reducer
+// ===========================================
+
+/**
+ * TODO: Implement the reducer to handle all three actions
+ *
+ * GET_SUPERHEROS: Load the hardcoded superheroData into state
+ * ADD_SUPERHERO: Add a new superhero to the list (generate id and avatar)
+ * DELETE_SUPERHERO: Remove a superhero by id
+ */
 const superheroReducer = (state = initialState, action: SuperheroAction): SuperheroState => {
   switch (action.type) {
     case GET_SUPERHEROS:
-      return {
-        ...state,
-      };
+      // TODO: Return state with superheroData loaded
+      return state;
 
     case ADD_SUPERHERO:
-      const newSuperhero: Superhero = {
-        id: Date.now().toString(),
-        name: action.payload.name,
-        background: action.payload.background,
-        superpower: action.payload.superpower,
-        avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(action.payload.name)}&background=random&color=fff&size=200`,
-      };
-      return {
-        ...state,
-        superheros: [...state.superheros, newSuperhero],
-      };
+      // TODO: Add new superhero to the list
+      // Hint: Generate id with Date.now().toString()
+      // Hint: Generate avatar with `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=random&color=fff&size=200`
+      return state;
 
     case DELETE_SUPERHERO:
-      return {
-        ...state,
-        superheros: state.superheros.filter((hero) => hero.id !== action.payload),
-      };
+      // TODO: Remove superhero with matching id
+      return state;
 
     default:
       return state;

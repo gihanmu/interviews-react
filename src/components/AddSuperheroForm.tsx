@@ -15,7 +15,8 @@ export function AddSuperheroForm() {
     e.preventDefault();
     if (!name.trim() || !background.trim() || !superpower.trim()) return;
 
-    dispatch(addSuperhero({ name, background, superpower }));
+    // TODO: Dispatch addSuperhero action with { name, background, superpower }
+
     setName('');
     setBackground('');
     setSuperpower('');

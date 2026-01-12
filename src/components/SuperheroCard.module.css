@@ -5,7 +5,7 @@
   padding: 20px;
   text-align: center;
   border: 1px solid #2d2d44;
-  transition: transform 0.2s, box-shadow 0.2s;
+  /* TODO: Add hover effect - card should lift up and have a shadow */
 }
 
 .deleteButton {
@@ -20,17 +20,6 @@
   color: #fff;
   font-weight: bold;
   cursor: pointer;
-  opacity: 0.7;
-  transition: opacity 0.2s;
-}
-
-.deleteButton:hover {
-  opacity: 1;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 .avatar {
@@ -55,7 +44,8 @@
 }
 
 .powerBadge {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* TODO: Add a gradient background (purple to blue) */
+  background: #333;
   border-radius: 8px;
   padding: 10px;
 }

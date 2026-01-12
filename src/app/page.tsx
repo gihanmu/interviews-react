@@ -1,12 +1,19 @@
 'use client';
 
-import { useAppSelector } from '@/store/hooks';
+import { useEffect } from 'react';
+import { useAppSelector, useAppDispatch } from '@/store/hooks';
+import { getSuperheros } from '@/store/superheroSlice';
 import { SuperheroCard } from '@/components/SuperheroCard';
 import { AddSuperheroForm } from '@/components/AddSuperheroForm';
 import styles from './page.module.css';
 
 export default function Home() {
+  const dispatch = useAppDispatch();
   const superheros = useAppSelector((state) => state.superhero.superheros);
+
+  useEffect(() => {
+    // TODO: Dispatch getSuperheros action to load initial data
+  }, [dispatch]);
 
   return (
     <main className={styles.main}>

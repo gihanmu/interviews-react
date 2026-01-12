@@ -13,7 +13,7 @@ export function SuperheroCard({ superhero }: SuperheroCardProps) {
   const dispatch = useAppDispatch();
 
   const handleDelete = () => {
-    dispatch(deleteSuperhero(superhero.id));
+    // TODO: Dispatch deleteSuperhero action with superhero.id
   };
 
   return (

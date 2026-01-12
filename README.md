@@ -1,10 +1,10 @@
-# Senior Frontend Developer Coding Challenge
+# Frontend Developer Coding Challenge
 
-## Product Inventory Dashboard
+## Superhero Registry
 
-**Duration: 40 minutes**
+**Duration: 30 minutes**
 
-Welcome! This coding challenge is designed to assess your skills in Next.js, React, TypeScript, and CSS.
+Welcome! This coding challenge assesses your skills in React, TypeScript, Redux, and CSS.
 
 ## Getting Started
 
@@ -19,93 +19,55 @@ Open [http://localhost:3000](http://localhost:3000) to see the application.
 
 ## Challenge Overview
 
-You will be building a **Product Inventory Dashboard** that allows users to:
-- View a list of products
-- Search products by name
-- Filter products by category
-- Add new products
+You will complete a **Superhero Registry** application that allows users to:
+- View a list of superheros
+- Add new superheros
+- Delete superheros
 
-The project structure and boilerplate code have been provided. Your task is to **complete the implementation** by filling in the `TODO` sections marked with `--- START YOUR CODE HERE ---` and `--- END YOUR CODE HERE ---`.
+The project uses **Redux** for state management. Your task is to complete the `TODO` sections.
 
 ---
 
-## Requirements
+## Tasks
 
-### 1. TypeScript (5 minutes)
-**File:** `src/types/product.ts`
+### Task 1: Redux Actions & Reducer (15 minutes)
+**File:** `src/store/superheroSlice.ts`
 
-- [ ] Define the `NewProduct` type using TypeScript utility types
+#### 1.1 Implement Action Creators
+- [ ] `getSuperheros()` - Return action with type `GET_SUPERHEROS`
+- [ ] `addSuperhero(superhero)` - Return action with type `ADD_SUPERHERO` and payload
+- [ ] `deleteSuperhero(id)` - Return action with type `DELETE_SUPERHERO` and payload
 
-### 2. API Route (5 minutes)
-**File:** `src/app/api/products/route.ts`
+#### 1.2 Implement Reducer Cases
+- [ ] `GET_SUPERHEROS` - Load the hardcoded `superheroData` into state
+- [ ] `ADD_SUPERHERO` - Add new superhero to the list
+  - Generate `id` using `Date.now().toString()`
+  - Generate `avatar` using the provided URL pattern
+- [ ] `DELETE_SUPERHERO` - Remove superhero by id from the list
 
-- [ ] Implement the GET handler filtering logic (by category, search term, stock status)
-- [ ] Implement the POST handler to create new products
+---
 
-### 3. Components (20 minutes)
+### Task 2: Connect Components to Redux (10 minutes)
 
-#### ProductCard (`src/components/ProductCard/`)
-- [ ] Display product information (name, description, price, category)
-- [ ] Show stock status with appropriate styling
-- [ ] Format price with currency symbol
-- [ ] Style differently for out-of-stock items
-
-#### ProductGrid (`src/components/ProductGrid/`)
-- [ ] Render products in a responsive grid
-- [ ] Handle empty state when no products match filters
-
-#### SearchBar (`src/components/SearchBar/`)
-- [ ] Implement debounced search (300ms delay)
-- [ ] Add clear button functionality
-
-#### CategoryFilter (`src/components/CategoryFilter/`)
-- [ ] Render "All" button and category buttons
-- [ ] Highlight selected category
-
-#### AddProductForm (`src/components/AddProductForm/`)
-- [ ] Add form fields for all product properties
-- [ ] Implement client-side validation
-- [ ] Handle form submission
-
-### 4. Main Page Integration (5 minutes)
+#### 2.1 Load Initial Data
 **File:** `src/app/page.tsx`
+- [ ] Dispatch `getSuperheros()` action on component mount using `useEffect`
 
-- [ ] Fetch products from API on mount and when filters change
-- [ ] Implement search and category filter handlers
-- [ ] Implement add product functionality
+#### 2.2 Add Superhero
+**File:** `src/components/AddSuperheroForm.tsx`
+- [ ] Dispatch `addSuperhero()` action with form data on submit
 
-### 5. CSS Styling (5 minutes)
-- [ ] Complete the responsive grid layout
-- [ ] Style product cards with hover effects
-- [ ] Ensure mobile responsiveness
+#### 2.3 Delete Superhero
+**File:** `src/components/SuperheroCard.tsx`
+- [ ] Dispatch `deleteSuperhero()` action with hero id on delete button click
 
 ---
 
-## Evaluation Criteria
+### Task 3: CSS Styling (5 minutes)
+**File:** `src/components/SuperheroCard.module.css`
 
-We will evaluate your submission based on:
-
-1. **TypeScript Usage**
-   - Proper type definitions
-   - Type safety (no `any` types)
-   - Use of utility types where appropriate
-
-2. **React Best Practices**
-   - Proper use of hooks (useState, useEffect, useCallback)
-   - Component composition
-   - State management patterns
-   - Performance considerations (debouncing, memoization)
-
-3. **CSS Skills**
-   - Clean, maintainable CSS
-   - Responsive design
-   - Proper use of CSS Grid/Flexbox
-   - Consistent styling
-
-4. **Code Quality**
-   - Readable, well-organized code
-   - Error handling
-   - Edge cases consideration
+- [ ] Add hover effect to `.card` - card should lift up (`translateY`) and have a shadow
+- [ ] Add gradient background to `.powerBadge` - purple to blue gradient
 
 ---
 
@@ -114,43 +76,50 @@ We will evaluate your submission based on:
 ```
 src/
 ├── app/
-│   ├── api/products/
-│   │   └── route.ts          # API route for products
-│   ├── globals.css           # Global styles
-│   ├── layout.tsx            # Root layout
-│   ├── page.tsx              # Main dashboard page
-│   └── page.module.css       # Page styles
+│   ├── page.tsx              # Main page - dispatch getSuperheros here
+│   └── page.module.css
 ├── components/
-│   ├── AddProductForm/
-│   ├── CategoryFilter/
-│   ├── ProductCard/
-│   ├── ProductGrid/
-│   └── SearchBar/
-├── data/
-│   └── products.ts           # Mock product data
+│   ├── AddSuperheroForm.tsx  # Form - dispatch addSuperhero here
+│   ├── SuperheroCard.tsx     # Card - dispatch deleteSuperhero here
+│   └── Providers.tsx         # Redux provider (done)
+├── store/
+│   ├── store.ts              # Redux store setup (done)
+│   ├── hooks.ts              # Typed hooks (done)
+│   └── superheroSlice.ts     # Actions & Reducer - implement here
 └── types/
-    └── product.ts            # TypeScript types
+    └── superhero.ts          # Types (done)
 ```
+
+---
+
+## Evaluation Criteria
+
+1. **Redux Understanding**
+   - Correct action creator implementation
+   - Proper reducer logic with immutable state updates
+   - Correct use of dispatch and selectors
+
+2. **React Patterns**
+   - Proper use of hooks (useEffect, useDispatch, useSelector)
+   - Component integration with Redux
+
+3. **CSS Skills**
+   - Hover effects and transitions
+   - Gradient backgrounds
+
+4. **Code Quality**
+   - Clean, readable code
+   - No TypeScript errors
 
 ---
 
 ## Tips
 
-- Focus on functionality first, then polish the styling
-- Use the browser dev tools to debug API calls
-- Test your implementation with different filter combinations
-- Don't forget to handle loading and error states
-- The mock data in `src/data/products.ts` is your reference for the data structure
+- The hardcoded superhero data is provided in `superheroSlice.ts` as `superheroData`
+- Use spread operator for immutable state updates in reducer
+- Check browser console for any errors
+- Test all three operations: load, add, delete
 
 ---
 
-## Bonus (if time permits)
-
-- Add keyboard accessibility
-- Implement optimistic updates when adding products
-- Add animations/transitions
-- Implement product deletion
-
----
-
-Good luck! If you have any questions, please ask the interviewer.
+Good luck!
